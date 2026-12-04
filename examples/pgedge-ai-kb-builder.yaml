@@ -255,6 +255,12 @@ sources:
       project_version: "1.11.1"
 
     - git_url: "https://github.com/pgEdge/3rd-party-docs.git"
+      branch: "pldebugger111"
+      doc_path: "docs"
+      project_name: "pldebugger"
+      project_version: "1.11"
+
+    - git_url: "https://github.com/pgEdge/3rd-party-docs.git"
       branch: "pldebugger110"
       doc_path: "docs"
       project_name: "pldebugger"
