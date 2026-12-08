@@ -79,8 +79,18 @@ jobs:
               return (url, ref, doc_path)
 
           def version_key(v):
-              parts = re.split(r"[.\-_]", str(v))
-              return [(0, int(p)) if p.isdigit() else (1, p.lower()) for p in parts]
+              """Release-order key: a GA release ranks above its own pre-releases,
+              so 1.0.0-beta.1 < 1.0.0-beta4 < 1.0.0-rc1 < 1.0.0 < 1.0.1-beta1.
+              (A plain split ranks 1.0.0-beta4 above 1.0.0 — longer list — which
+              pushed the GA release past the max_versions cutoff.)"""
+              v = re.sub(r"^(release/)?v(?=\d)", "", str(v or ""))
+              m = re.search(r"[.\-_]?(alpha|beta|rc)[.\-_]?(\d*)$", v, flags=re.I)
+              base = v[:m.start()] if m else v
+              parts = [(0, int(p)) if p.isdigit() else (1, p.lower())
+                       for p in re.split(r"[.\-_]", base) if p]
+              if m:
+                  return (parts, 0, m.group(1).lower(), int(m.group(2) or 0))
+              return (parts, 1, "", 0)
 
           with open("/tmp/sources.yaml") as f:
               ssot = yaml.safe_load(f)
