@@ -337,6 +337,12 @@ sources:
       project_version: "1.2.0-beta1"
 
     - git_url: "https://github.com/pgEdge/pgedge-postgres-mcp.git"
+      tag: "v1.2.0"
+      doc_path: "docs"
+      project_name: "pgEdge Postgres MCP"
+      project_version: "1.2.0"
+
+    - git_url: "https://github.com/pgEdge/pgedge-postgres-mcp.git"
       tag: "v1.1.0"
       doc_path: "docs"
       project_name: "pgEdge Postgres MCP"
@@ -825,6 +831,12 @@ sources:
 
 
     # pgEdge CLI — added by auto/sync-kb-builder
+    - git_url: "https://github.com/pgEdge/pgedge-cli.git"
+      tag: "v0.6.0-beta.2"
+      doc_path: "docs"
+      project_name: "pgEdge CLI"
+      project_version: "0.6.0-beta.2"
+
     - git_url: "https://github.com/pgEdge/pgedge-cli.git"
       tag: "v0.5.0-beta.3"
       doc_path: "docs"
