@@ -790,6 +790,12 @@ sources:
 
     # pgEdge ColdFront — added by auto/sync-kb-builder
     - git_url: "https://github.com/pgEdge/coldfront.git"
+      tag: "v1.0.0"
+      doc_path: "docs"
+      project_name: "pgEdge ColdFront"
+      project_version: "1.0.0"
+
+    - git_url: "https://github.com/pgEdge/coldfront.git"
       tag: "v1.0.0-beta4"
       doc_path: "docs"
       project_name: "pgEdge ColdFront"
